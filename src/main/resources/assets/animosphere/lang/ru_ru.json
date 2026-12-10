@@ -1,4 +1,10 @@
 {
   "item.animosphere.resonometer": "Резонометр",
-  "animosphere.hi_massage": "Добро пожаловать на сервер, %s"
+
+  "animosphere.ae_feature.frosty": "Морозная АЕ",
+  "animosphere.ae_feature.sharp": "Острая АЕ",
+  "animosphere.ae_feature.fluid": "Текучая АЕ",
+  "animosphere.ae_feature.caustic": "Едкая АЕ",
+  "animosphere.ae_feature.smouldering": "Тлеющая АЕ",
+  "animosphere.ae_feature.stormy": "Грозовая АЕ"
 }

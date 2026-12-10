@@ -1,4 +1,10 @@
 {
   "item.animosphere.resonometer": "Resonometer",
-  "animosphere.hi_massage": "Welcome to the server, %s"
+
+  "animosphere.ae_feature.frosty": "Frosty AE",
+  "animosphere.ae_feature.sharp": "Sharp AE",
+  "animosphere.ae_feature.fluid": "Fluid AE",
+  "animosphere.ae_feature.caustic": "Caustic AE",
+  "animosphere.ae_feature.smouldering": "Smouldering AE",
+  "animosphere.ae_feature.stormy": "Stormy AE"
 }
