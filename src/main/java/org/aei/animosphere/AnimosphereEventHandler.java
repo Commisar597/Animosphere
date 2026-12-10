@@ -8,6 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import org.aei.animosphere.items.ModItems;
 
 @EventBusSubscriber(modid = Animosphere.MODID)
 public class AnimosphereEventHandler{
@@ -28,7 +29,7 @@ public class AnimosphereEventHandler{
     @SubscribeEvent
     public static void putItemsToCreativeTab(BuildCreativeModeTabContentsEvent event){
         if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES){
-            event.accept(Animosphere.RESONOMETER);
+            event.accept(ModItems.RESONOMETER);
         }
     }
 }
