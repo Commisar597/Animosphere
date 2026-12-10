@@ -19,11 +19,9 @@ displayName="${mod_name}" #mandatory
 
 #credits="" #optional
 
-authors="Commisar (Kind Commisar)"
+authors="${mod_authors}"
 
-description='''
-I'll write it later
-'''
+description="${mod_description}"
 
 #[[mixins]]
 #config="${mod_id}.mixins.json"
@@ -31,14 +29,14 @@ I'll write it later
 #[[accessTransformers]]
 #file="META-INF/accesstransformer.cfg"
 
-[[dependencies.${mod_id}]] #optional
+[[dependencies.'${mod_id}']] #optional
     modId="neoforge" #mandatory
     type="required" #mandatory
     versionRange="[${neo_version},)" #mandatory
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.'${mod_id}']]
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"

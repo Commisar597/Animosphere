@@ -1,13 +1,4 @@
 {
-  "itemGroup.animosphere": "Example Mod Tab",
-  "block.animosphere.example_block": "Example Block",
-  "item.animosphere.example_item": "Example Item",
-
-  "animosphere.configuration.title": "Animosphere Configs",
-  "animosphere.configuration.section.animosphere.common.toml": "Animosphere Configs",
-  "animosphere.configuration.section.animosphere.common.toml.title": "Animosphere Configs",
-  "animosphere.configuration.items": "Item List",
-  "animosphere.configuration.logDirtBlock": "Log Dirt Block",
-  "animosphere.configuration.magicNumberIntroduction": "Magic Number Text",
-  "animosphere.configuration.magicNumber": "Magic Number"
+  "item.animosphere.resonometer": "Resonometer",
+  "animosphere.hi_massage": "Welcome to the server, %s"
 }
