@@ -3,6 +3,7 @@ package org.aei.animosphere.ae;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
@@ -12,19 +13,19 @@ public record AeProperties(
         float density,
         Optional<AeFeature> feature
 ){
+    public AeProperties {
+        hardness = Mth.clamp(hardness, 0.0f, 1.0f);
+        density = Mth.clamp(density, 0.0f, 1.0f);
+    }
+
     public static final Codec<AeProperties> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                    Codec.INT.fieldOf("rgbColour").forGetter(AeProperties::rgbColour),
+                    Codec.INT.fieldOf("rgb_colour").forGetter(AeProperties::rgbColour),
                     Codec.FLOAT.fieldOf("hardness").forGetter(AeProperties::hardness),
                     Codec.FLOAT.fieldOf("density").forGetter(AeProperties::density),
                     AeFeatureRegistry.AE_FEATURE_REGISTRY.byNameCodec().optionalFieldOf("feature").forGetter(AeProperties::feature)
             ).apply(instance, AeProperties::new)
     );
-
-    public AeProperties {
-        hardness = Mth.clamp(hardness, 0.0f, 1.0f);
-        density = Mth.clamp(density, 0.0f, 1.0f);
-    }
 
     public AeProperties changeColour(int newRgbColour){
         return new AeProperties(newRgbColour, this.hardness, this.density, this.feature);
@@ -36,5 +37,13 @@ public record AeProperties(
 
     public AeProperties changeDensity(float newDensity){
         return new AeProperties(this.rgbColour, this.hardness, newDensity, this.feature);
+    }
+
+    public AeProperties removeFeature(){
+        return new AeProperties(this.rgbColour, this.hardness, this.density, Optional.empty());
+    }
+
+    public AeProperties setFeature(@NotNull AeFeature aeFeature){
+        return new AeProperties(this.rgbColour, this.hardness, this.density, Optional.of(aeFeature));
     }
 }

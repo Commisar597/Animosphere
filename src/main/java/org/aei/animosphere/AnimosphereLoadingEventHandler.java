@@ -1,21 +1,14 @@
 package org.aei.animosphere;
 
-import com.google.gson.JsonElement;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.JsonOps;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
-import org.aei.animosphere.ae.AeFeature;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import org.aei.animosphere.ae.AeFeatureRegistry;
-import org.aei.animosphere.ae.AeFeatures;
-import org.aei.animosphere.ae.AeProperties;
+import org.aei.animosphere.datamaps.ModDataMaps;
 import org.aei.animosphere.items.ModItems;
-
-import java.util.Optional;
 
 @EventBusSubscriber(modid = Animosphere.MODID)
 public class AnimosphereLoadingEventHandler {
@@ -59,5 +52,10 @@ public class AnimosphereLoadingEventHandler {
         if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES){
             event.accept(ModItems.RESONOMETER);
         }
+    }
+
+    @SubscribeEvent
+    public static void registerDataMapTypes(RegisterDataMapTypesEvent event) {
+        event.register(ModDataMaps.PROFILE_DATA);
     }
 }
