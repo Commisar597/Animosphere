@@ -1,10 +1,13 @@
 {
   "item.animosphere.resonometer": "Resonometer",
+  "item.animosphere.resonometer.no_data_message": "Why is %s even alive? Not a single drop of AE!",
+  "item.animosphere.resonometer.data_message": "%s: max volume %s, AE generation %s, AE hardness %s, AE density %s.",
+  "item.animosphere.resonometer.feature_message": "Also, it has %s.",
 
-  "animosphere.ae_feature.frosty": "Frosty AE",
-  "animosphere.ae_feature.sharp": "Sharp AE",
-  "animosphere.ae_feature.fluid": "Fluid AE",
-  "animosphere.ae_feature.caustic": "Caustic AE",
-  "animosphere.ae_feature.smouldering": "Smouldering AE",
-  "animosphere.ae_feature.stormy": "Stormy AE"
+  "ae_feature.animosphere.frosty": "Frosty AE",
+  "ae_feature.animosphere.sharp": "Sharp AE",
+  "ae_feature.animosphere.fluid": "Fluid AE",
+  "ae_feature.animosphere.caustic": "Caustic AE",
+  "ae_feature.animosphere.smouldering": "Smouldering AE",
+  "ae_feature.animosphere.stormy": "Stormy AE"
 }

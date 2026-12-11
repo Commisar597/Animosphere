@@ -20,7 +20,7 @@ public record AeProperties(
 
     public static final Codec<AeProperties> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                    Codec.INT.fieldOf("rgb_colour").forGetter(AeProperties::rgbColour),
+                    Codec.intRange(0, 0xFFFFFF).fieldOf("rgb_colour").forGetter(AeProperties::rgbColour),
                     Codec.FLOAT.fieldOf("hardness").forGetter(AeProperties::hardness),
                     Codec.FLOAT.fieldOf("density").forGetter(AeProperties::density),
                     AeFeatureRegistry.AE_FEATURE_REGISTRY.byNameCodec().optionalFieldOf("feature").forGetter(AeProperties::feature)

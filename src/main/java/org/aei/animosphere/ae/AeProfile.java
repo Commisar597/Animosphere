@@ -31,7 +31,7 @@ public record  AeProfile (
         return new AeProfile(this.baseMaxVolume, generation, this.aeProperties);
     }
 
-    public AeProfile changeMaxStartedVolume(int baseMaxVolume){
+    public AeProfile changeBaseMaxVolume(int baseMaxVolume){
         return new AeProfile(baseMaxVolume, this.generation, this.aeProperties);
     }
 }

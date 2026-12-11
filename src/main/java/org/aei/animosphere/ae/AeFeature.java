@@ -1,6 +1,7 @@
 package org.aei.animosphere.ae;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 
 public class AeFeature {
 
@@ -10,5 +11,12 @@ public class AeFeature {
         if(key == null)
             return "has no AE feature";
         return key.toString();
+    }
+
+    public String getFeatureKey(){
+        Identifier key = AeFeatureRegistry.AE_FEATURE_REGISTRY.getKey(this);
+        if(key == null)
+            return "has no AE feature";
+        return Util.makeDescriptionId("ae_feature", key);
     }
 }

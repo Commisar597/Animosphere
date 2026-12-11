@@ -7,7 +7,7 @@ import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import org.aei.animosphere.Animosphere;
 import org.aei.animosphere.ae.AeProfile;
 
-public class ModDataMaps {
+public class AnimoDataMaps {
 
     public static final DataMapType<EntityType<?>, AeProfile> PROFILE_DATA = DataMapType.builder(
             Identifier.fromNamespaceAndPath(Animosphere.MODID, "profile_data"),

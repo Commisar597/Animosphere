@@ -1,10 +1,13 @@
 {
   "item.animosphere.resonometer": "Резонометр",
+  "item.animosphere.resonometer.no_data_message": "Почему %s вообще живое? Ни капли АЕ!",
+  "item.animosphere.resonometer.data_message": "У %s - максимальный объём: %s, выработка АЕ: %s, с такими свойствами: твёрдость АЕ: %s, плотность АЕ: %s",
+  "item.animosphere.resonometer.feature_message": "А также это %s.",
 
-  "animosphere.ae_feature.frosty": "Морозная АЕ",
-  "animosphere.ae_feature.sharp": "Острая АЕ",
-  "animosphere.ae_feature.fluid": "Текучая АЕ",
-  "animosphere.ae_feature.caustic": "Едкая АЕ",
-  "animosphere.ae_feature.smouldering": "Тлеющая АЕ",
-  "animosphere.ae_feature.stormy": "Грозовая АЕ"
+  "ae_feature.animosphere.frosty": "Морозная АЕ",
+  "ae_feature.animosphere.sharp": "Острая АЕ",
+  "ae_feature.animosphere.fluid": "Текучая АЕ",
+  "ae_feature.animosphere.caustic": "Едкая АЕ",
+  "ae_feature.animosphere.smouldering": "Тлеющая АЕ",
+  "ae_feature.animosphere.stormy": "Грозовая АЕ"
 }

@@ -7,11 +7,11 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import org.aei.animosphere.ae.AeFeatureRegistry;
-import org.aei.animosphere.datamaps.ModDataMaps;
+import org.aei.animosphere.datamaps.AnimoDataMaps;
 import org.aei.animosphere.items.ModItems;
 
 @EventBusSubscriber(modid = Animosphere.MODID)
-public class AnimosphereLoadingEventHandler {
+public class AnimoLoadingEventHandler {
 
 //    @SubscribeEvent
 //    public static void onLoading(FMLCommonSetupEvent event){
@@ -56,6 +56,6 @@ public class AnimosphereLoadingEventHandler {
 
     @SubscribeEvent
     public static void registerDataMapTypes(RegisterDataMapTypesEvent event) {
-        event.register(ModDataMaps.PROFILE_DATA);
+        event.register(AnimoDataMaps.PROFILE_DATA);
     }
 }

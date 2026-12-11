@@ -17,8 +17,6 @@ public class Animosphere {
     public Animosphere(IEventBus animoEventBus) {
         ModItems.register(animoEventBus);
         AeFeatures.register(animoEventBus);
-
-        LOGGER.info("Animosphere is successfully load!" );
     }
 
 
