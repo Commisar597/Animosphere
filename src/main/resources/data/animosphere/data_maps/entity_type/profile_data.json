@@ -1,0 +1,59 @@
+{
+  "values": {
+    "minecraft:cow": {
+      "base_max_volume": 20,
+      "generation": 0.06,
+      "properties": {
+        "rgb_colour": 123521,
+        "hardness": 0.1,
+        "density": 0.3
+      }
+    },
+    "minecraft:pig": {
+      "base_max_volume": 16,
+      "generation": 0.05,
+      "properties": {
+        "rgb_colour": 1515151,
+        "hardness": 0.9,
+        "density": 0.1
+      }
+    },
+    "minecraft:chicken": {
+      "base_max_volume": 8,
+      "generation": 0.07,
+      "properties": {
+        "rgb_colour": 880055,
+        "hardness": 0.8,
+        "density": 0.8
+      }
+    },
+    "minecraft:zombie": {
+      "base_max_volume": 150,
+      "generation": 0.03,
+      "properties": {
+        "rgb_colour": 9999,
+        "hardness": 0.7,
+        "density": 0.4
+      }
+    },
+    "minecraft:stray": {
+      "base_max_volume": 130,
+      "generation": 0.04,
+      "properties": {
+        "rgb_colour": 926999,
+        "hardness": 0.8,
+        "density": 0.1,
+        "feature": "animosphere:frosty"
+      }
+    },
+    "minecraft:warden": {
+      "base_max_volume": 1500,
+      "generation": 0.11,
+      "properties": {
+        "rgb_colour": 325154,
+        "hardness": 0.2,
+        "density": 0.1
+      }
+    }
+  }
+}
