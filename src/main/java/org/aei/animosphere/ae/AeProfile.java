@@ -15,11 +15,13 @@ public record  AeProfile (
     }
 
     public static final Codec<AeProfile> CODEC = RecordCodecBuilder.create(aeProfileInstance ->
-            aeProfileInstance.group(
-                    Codec.INT.fieldOf("base_max_volume").forGetter(AeProfile::baseMaxVolume),
-                    Codec.FLOAT.fieldOf("generation").forGetter(AeProfile::generation),
-                    AeProperties.CODEC.fieldOf("properties").forGetter(AeProfile::aeProperties)
-            ).apply(aeProfileInstance, AeProfile::new)
+            {
+                return aeProfileInstance.group(
+                        Codec.intRange(1, Integer.MAX_VALUE).fieldOf("base_max_volume").forGetter(AeProfile::baseMaxVolume),
+                        Codec.floatRange(0.0f, 1.0f).fieldOf("generation").forGetter(AeProfile::generation),
+                        AeProperties.CODEC.fieldOf("properties").forGetter(AeProfile::aeProperties)
+                ).apply(aeProfileInstance, AeProfile::new);
+            }
     );
 
     public AeProfile changeProperties(AeProperties aeProperties){

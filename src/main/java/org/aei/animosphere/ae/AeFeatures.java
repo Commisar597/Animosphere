@@ -15,7 +15,7 @@ public class AeFeatures {
     public static final DeferredHolder<AeFeature, AeFeature> FLUID = AE_FEATURES.register("fluid", AeFeature::new);
     public static final DeferredHolder<AeFeature, AeFeature> CAUSTIC = AE_FEATURES.register("caustic", AeFeature::new);
     public static final DeferredHolder<AeFeature, AeFeature> SMOULDERING = AE_FEATURES.register("smouldering", AeFeature::new);
-    public static final DeferredHolder<AeFeature, AeFeature> AE_STORMY = AE_FEATURES.register("stormy", AeFeature::new);
+    public static final DeferredHolder<AeFeature, AeFeature> STORMY = AE_FEATURES.register("stormy", AeFeature::new);
 
     public static void register(IEventBus animoEventBus){
         AE_FEATURES.register(animoEventBus);

@@ -3,7 +3,7 @@ package org.aei.animosphere.ae;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.Mth;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -19,12 +19,14 @@ public record AeProperties(
     }
 
     public static final Codec<AeProperties> CODEC = RecordCodecBuilder.create(instance ->
-            instance.group(
-                    Codec.intRange(0, 0xFFFFFF).fieldOf("rgb_colour").forGetter(AeProperties::rgbColour),
-                    Codec.FLOAT.fieldOf("hardness").forGetter(AeProperties::hardness),
-                    Codec.FLOAT.fieldOf("density").forGetter(AeProperties::density),
-                    AeFeatureRegistry.AE_FEATURE_REGISTRY.byNameCodec().optionalFieldOf("feature").forGetter(AeProperties::feature)
-            ).apply(instance, AeProperties::new)
+            {
+                return instance.group(
+                        Codec.intRange(0, 0xFFFFFF).fieldOf("rgb_colour").forGetter(AeProperties::rgbColour),
+                        Codec.floatRange(0.0f, 1.0f).fieldOf("hardness").forGetter(AeProperties::hardness),
+                        Codec.floatRange(0.0f, 1.0f).fieldOf("density").forGetter(AeProperties::density),
+                        AeFeatureRegistry.AE_FEATURE_REGISTRY.byNameCodec().optionalFieldOf("feature").forGetter(AeProperties::feature)
+                ).apply(instance, AeProperties::new);
+            }
     );
 
     public AeProperties changeColour(int newRgbColour){
@@ -43,7 +45,7 @@ public record AeProperties(
         return new AeProperties(this.rgbColour, this.hardness, this.density, Optional.empty());
     }
 
-    public AeProperties setFeature(@NotNull AeFeature aeFeature){
+    public AeProperties setFeature(@NonNull AeFeature aeFeature){
         return new AeProperties(this.rgbColour, this.hardness, this.density, Optional.of(aeFeature));
     }
 }

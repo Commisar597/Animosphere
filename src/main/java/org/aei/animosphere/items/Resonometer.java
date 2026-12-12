@@ -48,7 +48,7 @@ public class Resonometer extends Item {
                 profile.aeProperties().feature().ifPresent(feature ->
                         player.sendSystemMessage(Component.translatable(
                                 "item.animosphere.resonometer.feature_message",
-                                Component.translatable(feature.getFeatureKey())
+                                feature.getDescription()
                         ))
                 );
             }
