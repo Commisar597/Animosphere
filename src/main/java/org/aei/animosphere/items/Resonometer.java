@@ -9,11 +9,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.aei.animosphere.Animosphere;
 import org.aei.animosphere.ae.AeProfile;
+import org.aei.animosphere.dataattachments.AnimoDataAttachments;
 import org.aei.animosphere.datamaps.AnimoDataMaps;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Locale;
+import java.util.Objects;
 
 public class Resonometer extends Item {
 
@@ -51,7 +54,9 @@ public class Resonometer extends Item {
                                 feature.getDescription()
                         ))
                 );
+
             }
+            Animosphere.LOGGER.info(target.getExistingData(AnimoDataAttachments.AE_STATE).toString());
         }
         return InteractionResult.SUCCESS;
     }

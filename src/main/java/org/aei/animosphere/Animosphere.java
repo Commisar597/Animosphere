@@ -2,6 +2,7 @@ package org.aei.animosphere;
 
 import net.neoforged.bus.api.IEventBus;
 import org.aei.animosphere.ae.AeFeatures;
+import org.aei.animosphere.dataattachments.AnimoDataAttachments;
 import org.aei.animosphere.items.ModItems;
 import org.slf4j.Logger;
 
@@ -17,6 +18,7 @@ public class Animosphere {
     public Animosphere(IEventBus animoEventBus) {
         ModItems.register(animoEventBus);
         AeFeatures.register(animoEventBus);
+        AnimoDataAttachments.register(animoEventBus);
     }
 
 
