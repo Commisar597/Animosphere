@@ -2,7 +2,12 @@
   "item.animosphere.resonometer": "Резонометр",
   "item.animosphere.resonometer.no_data_message": "Почему %s вообще живое? Ни капли АЕ!",
   "item.animosphere.resonometer.data_message": "У %s - максимальный объём: %s, выработка АЕ: %s, с такими свойствами: твёрдость АЕ: %s, плотность АЕ: %s",
+  "item.animosphere.resonometer.state_data_message": "%s (природа: %s): объём %s/%s, выработка АЕ %s, эффективность %s, понимание %s, выброшено %s, твёрдость АЕ %s, плотность АЕ %s, цвет АЕ %s.",
   "item.animosphere.resonometer.feature_message": "А также это %s.",
+
+  "nature.animosphere.living": "живое существо",
+  "nature.animosphere.spirit": "дух",
+  "nature.animosphere.error": "Ошибка",
 
   "ae_feature.animosphere.frosty": "Морозная АЕ",
   "ae_feature.animosphere.sharp": "Острая АЕ",

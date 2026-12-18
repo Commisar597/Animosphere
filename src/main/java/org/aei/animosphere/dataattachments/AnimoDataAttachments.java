@@ -7,6 +7,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.aei.animosphere.Animosphere;
 import org.aei.animosphere.ae.AeEntityState;
 import org.aei.animosphere.ae.AeProperties;
+import org.aei.animosphere.ae.CreatureType;
 
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -20,7 +21,8 @@ public class AnimoDataAttachments {
             "ae_state", () -> AttachmentType.builder(()
                             -> new AeEntityState(0, 0.0f, 0.0f,
                             0.0f, 0.0f, 0.0,
-                            new AeProperties(0, 0, 0, Optional.empty())))
+                            new AeProperties(0, 0, 0, Optional.empty()),
+                            CreatureType.LIVING))
                     .serialize(AeEntityState.CODEC.fieldOf("ae_state"))
                     .build()
     );

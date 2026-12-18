@@ -7,7 +7,8 @@ import net.minecraft.util.Mth;
 public record  AeProfile (
     int baseMaxVolume,
     float generation,
-    AeProperties aeProperties
+    AePropertiesTemplate aePropertiesTemplate,
+    CreatureType nature
 ){
 
     public AeProfile{
@@ -19,21 +20,26 @@ public record  AeProfile (
                 return aeProfileInstance.group(
                         Codec.intRange(1, Integer.MAX_VALUE).fieldOf("base_max_volume").forGetter(AeProfile::baseMaxVolume),
                         Codec.floatRange(0.0f, 1.0f).fieldOf("generation").forGetter(AeProfile::generation),
-                        AeProperties.CODEC.fieldOf("properties").forGetter(AeProfile::aeProperties)
+                        AePropertiesTemplate.CODEC.fieldOf("properties").forGetter(AeProfile::aePropertiesTemplate),
+                        CreatureType.CODEC.optionalFieldOf("nature", CreatureType.LIVING).forGetter(AeProfile::nature)
                 ).apply(aeProfileInstance, AeProfile::new);
             }
     );
 
-    public AeProfile changeProperties(AeProperties aeProperties){
-        return new AeProfile(this.baseMaxVolume, this.generation, aeProperties);
+    public AeProfile changeNature(CreatureType nature){
+        return new AeProfile(this.baseMaxVolume, this.generation, this.aePropertiesTemplate, nature);
+    }
+
+    public AeProfile changeProperties(AePropertiesTemplate aeProperties){
+        return new AeProfile(this.baseMaxVolume, this.generation, aeProperties, this.nature);
     }
 
 
     public AeProfile changeGeneration(float generation){
-        return new AeProfile(this.baseMaxVolume, generation, this.aeProperties);
+        return new AeProfile(this.baseMaxVolume, generation, this.aePropertiesTemplate, this.nature);
     }
 
     public AeProfile changeBaseMaxVolume(int baseMaxVolume){
-        return new AeProfile(baseMaxVolume, this.generation, this.aeProperties);
+        return new AeProfile(baseMaxVolume, this.generation, this.aePropertiesTemplate, this.nature);
     }
 }

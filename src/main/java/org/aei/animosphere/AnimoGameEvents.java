@@ -1,5 +1,6 @@
 package org.aei.animosphere;
 
+import net.minecraft.util.RandomSource;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -19,7 +20,7 @@ public class AnimoGameEvents {
         if(!AeEligibility.canHaveAe(target)) return;
         if(target.hasData(AnimoDataAttachments.AE_STATE)) return;
 
-        AeEntityState.createEntityStateForType(target.getType())
+        AeEntityState.createEntityStateForType(target.getType(), RandomSource.create())
                 .ifPresent(aeEntityState -> target.setData(AnimoDataAttachments.AE_STATE, aeEntityState));
     }
 

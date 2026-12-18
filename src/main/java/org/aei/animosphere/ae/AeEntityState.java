@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import org.aei.animosphere.datamaps.AnimoDataMaps;
 
@@ -16,7 +17,8 @@ public record AeEntityState(
         float efficiency,
         float understanding,
         double emitted,
-        AeProperties aeProperties
+        AeProperties aeProperties,
+        CreatureType nature
 ) {
 
     public AeEntityState {
@@ -37,44 +39,50 @@ public record AeEntityState(
                         Codec.floatRange(0.0f, 1.0f).fieldOf("efficiency").forGetter(AeEntityState::efficiency),
                         Codec.floatRange(0.0f, 1.0f).fieldOf("understanding").forGetter(AeEntityState::understanding),
                         Codec.doubleRange(0.0, Double.MAX_VALUE).fieldOf("emitted").forGetter(AeEntityState::emitted),
-                        AeProperties.CODEC.fieldOf("properties").forGetter(AeEntityState::aeProperties)
+                        AeProperties.CODEC.fieldOf("properties").forGetter(AeEntityState::aeProperties),
+                        CreatureType.CODEC.fieldOf("nature").forGetter(AeEntityState::nature)
                 ).apply(instance, AeEntityState::new);
             }
     );
 
     public AeEntityState changeMaxVolume(int maxVolume){
         return new AeEntityState(maxVolume, this.currentVolume, this.generation, this.efficiency,
-                this.understanding, this.emitted, this.aeProperties);
+                this.understanding, this.emitted, this.aeProperties, this.nature);
     }
 
     public AeEntityState changeCurrentVolume(float currentVolume){
         return new AeEntityState(this.maxVolume, currentVolume, this.generation, this.efficiency,
-                this.understanding, this.emitted, this.aeProperties);
+                this.understanding, this.emitted, this.aeProperties, this.nature);
     }
 
     public AeEntityState changeGeneration(float generation){
         return new AeEntityState(this.maxVolume, this.currentVolume, generation, this.efficiency,
-                this.understanding, this.emitted, this.aeProperties);
+                this.understanding, this.emitted, this.aeProperties, this.nature);
     }
 
     public AeEntityState changeEmitted(double emitted){
         return new AeEntityState(this.maxVolume, this.currentVolume, this.generation, this.efficiency,
-                this.understanding, emitted, this.aeProperties);
+                this.understanding, emitted, this.aeProperties, this.nature);
     }
 
     public AeEntityState changeUnderstanding(float understanding){
         return new AeEntityState(this.maxVolume, this.currentVolume, this.generation, this.efficiency,
-                understanding, this.emitted, this.aeProperties);
+                understanding, this.emitted, this.aeProperties, this.nature);
     }
 
     public AeEntityState changeEfficiency(float efficiency){
         return new AeEntityState(this.maxVolume, this.currentVolume, this.generation, efficiency,
-                this.understanding, this.emitted, this.aeProperties);
+                this.understanding, this.emitted, this.aeProperties, this.nature);
     }
 
     public AeEntityState changeAeProperties(AeProperties aeProperties){
         return new AeEntityState(this.maxVolume, this.currentVolume, this.generation, this.efficiency,
-                this.understanding, this.emitted, aeProperties);
+                this.understanding, this.emitted, aeProperties, this.nature);
+    }
+
+    public AeEntityState changeNature(CreatureType nature){
+        return new AeEntityState(this.maxVolume, this.currentVolume, this.generation, this.efficiency,
+                this.understanding, this.emitted, this.aeProperties, nature);
     }
 
     public AeEntityState afterTick(){
@@ -83,7 +91,7 @@ public record AeEntityState(
         double counter = emitted + emittedPerTick();
 
         return new AeEntityState(this.maxVolume, newCurrentVolume, this.generation, this.efficiency,
-                this.understanding, counter, this.aeProperties) ;
+                this.understanding, counter, this.aeProperties, this.nature) ;
     }
 
     private float producedPerTick(){
@@ -94,13 +102,14 @@ public record AeEntityState(
         return producedPerTick() * (1 - efficiency);
     }
 
-    public static Optional<AeEntityState> createEntityStateForType(EntityType<?> type){
+    public static Optional<AeEntityState> createEntityStateForType(EntityType<?> type, RandomSource random){
         AeProfile profile = BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).getData(AnimoDataMaps.PROFILE_DATA);
         if(profile == null){
             return Optional.empty();
         }
 
         return Optional.of(new AeEntityState(profile.baseMaxVolume(), profile.baseMaxVolume(), profile.generation(),
-                0.0f, 0.0f, 0.0, profile.aeProperties()));
+                0.0f, 0.0f, 0.0,
+                profile.aePropertiesTemplate().roll(random, profile.nature()), profile.nature()));
     }
 }
