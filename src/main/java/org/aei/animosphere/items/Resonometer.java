@@ -85,8 +85,6 @@ public class Resonometer extends Item {
                     );
                 }
             }
-
-            Animosphere.LOGGER.info(target.getExistingData(AnimoDataAttachments.AE_STATE).toString());
         }
         return InteractionResult.SUCCESS;
     }

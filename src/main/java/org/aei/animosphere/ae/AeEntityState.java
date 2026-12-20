@@ -2,13 +2,7 @@ package org.aei.animosphere.ae;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntityType;
-import org.aei.animosphere.datamaps.AnimoDataMaps;
-
-import java.util.Optional;
 
 public record AeEntityState(
         int maxVolume,
@@ -102,14 +96,4 @@ public record AeEntityState(
         return producedPerTick() * (1 - efficiency);
     }
 
-    public static Optional<AeEntityState> createEntityStateForType(EntityType<?> type, RandomSource random){
-        AeProfile profile = BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).getData(AnimoDataMaps.PROFILE_DATA);
-        if(profile == null){
-            return Optional.empty();
-        }
-
-        return Optional.of(new AeEntityState(profile.baseMaxVolume(), profile.baseMaxVolume(), profile.generation(),
-                0.0f, 0.0f, 0.0,
-                profile.aePropertiesTemplate().roll(random, profile.nature()), profile.nature()));
-    }
 }

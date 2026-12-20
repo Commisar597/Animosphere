@@ -1,10 +1,13 @@
 package org.aei.animosphere;
 
-import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent;
 import org.aei.animosphere.ae.AeEntityState;
+import org.aei.animosphere.ae.AeEntityStateCreator;
+import org.aei.animosphere.checks.NotRegisteredMobsRegister;
 import org.aei.animosphere.dataattachments.AnimoDataAttachments;
 import org.aei.animosphere.util.AeEligibility;
 
@@ -20,8 +23,18 @@ public class AnimoGameEvents {
         if(!AeEligibility.canHaveAe(target)) return;
         if(target.hasData(AnimoDataAttachments.AE_STATE)) return;
 
-        AeEntityState.createEntityStateForType(target.getType(), RandomSource.create())
-                .ifPresent(aeEntityState -> target.setData(AnimoDataAttachments.AE_STATE, aeEntityState));
+        AeEntityState state = AeEntityStateCreator.createEntityStateForType(target.getType(), target.getRandom())
+                .orElseGet(() -> {
+                    NotRegisteredMobsRegister.check(target.getType());
+                    return AeEntityStateCreator.calculateAeStateForEntity((LivingEntity) target, target.getRandom());
+                });
+        target.setData(AnimoDataAttachments.AE_STATE, state);
+    }
+
+    @SubscribeEvent
+    public static void onDataPacksReload (DataMapsUpdatedEvent event)
+    {
+        NotRegisteredMobsRegister.clear();
     }
 
 }

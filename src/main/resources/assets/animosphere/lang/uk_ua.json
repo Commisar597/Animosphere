@@ -1,0 +1,18 @@
+{
+  "item.animosphere.resonometer": "Різонометр",
+  "item.animosphere.resonometer.no_data_message": "Чому %s взагалі живе? Ні краплі АЕ!",
+  "item.animosphere.resonometer.data_message": "В %s - максимальний об'єм: %s, виробка АЕ: %s, з такими властивостями: твердість АЕ: %s, щільність АЕ: %s",
+  "item.animosphere.resonometer.state_data_message": "%s (природа: %s): об'єм %s/%s, виробка АЕ %s, эффективность %s, розуміння %s, выброшено %s, твёрдость АЕ %s, щільність АЕ %s, колір АЕ %s.",
+  "item.animosphere.resonometer.feature_message": "А також це %s.",
+
+  "nature.animosphere.living": "живе створіння",
+  "nature.animosphere.spirit": "дух",
+  "nature.animosphere.error": "Помилка",
+
+  "ae_feature.animosphere.frosty": "Морозна АЕ",
+  "ae_feature.animosphere.sharp": "Гостра АЕ",
+  "ae_feature.animosphere.fluid": "Тікуча АЕ",
+  "ae_feature.animosphere.caustic": "Їдка АЕ",
+  "ae_feature.animosphere.smouldering": "Тліюча АЕ",
+  "ae_feature.animosphere.stormy": "Грозова АЕ"
+}
