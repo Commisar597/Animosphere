@@ -80,7 +80,6 @@ public record AeEntityState(
     }
 
     public AeEntityState afterTick(){
-
         float newCurrentVolume = Math.min(currentVolume + producedPerTick(), maxVolume);
         double counter = emitted + emittedPerTick();
 

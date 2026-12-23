@@ -3,7 +3,6 @@ package org.aei.animosphere.ae;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;

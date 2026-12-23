@@ -10,7 +10,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import org.aei.animosphere.Animosphere;
 import org.aei.animosphere.ae.AeEntityState;
 import org.aei.animosphere.ae.AeProfile;
 import org.aei.animosphere.dataattachments.AnimoDataAttachments;
@@ -54,7 +53,7 @@ public class Resonometer extends Item {
                         target.getType().getDescription(), targetState.nature().getName(),
                         Math.round((double) targetState.currentVolume()), targetState.maxVolume(),
                         formatPercent(targetState.generation()), formatPercent(targetState.efficiency()),
-                        formatPercent(targetState.understanding()), targetState.emitted(),
+                        formatPercent(targetState.understanding()),  formatWithTwo(targetState.emitted()),
                         formatPercent(targetState.aeProperties().hardness()), formatPercent(targetState.aeProperties().density()),
                         colorComponent
                 ));
@@ -92,4 +91,9 @@ public class Resonometer extends Item {
     private static String formatPercent(double value) {
         return String.format(Locale.ROOT, "%.0f%%", value * 100);
     }
+
+    private static String formatWithTwo(double value) {
+        return String.format(Locale.ROOT, "%.2f", value);
+    }
+
 }
